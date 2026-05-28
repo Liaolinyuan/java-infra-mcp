@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "java-infra-jdbc": {
+      "command": "java",
+      "args": [
+        "-jar",
+        "/path/to/mcp-server-jdbc-0.1.0-SNAPSHOT.jar",
+        "--spring.profiles.active=stdio"
+      ],
+      "env": {
+        "MCP_ENV": "dev",
+        "SPRING_DATASOURCE_URL": "jdbc:mysql://localhost:3306/mydb",
+        "SPRING_DATASOURCE_USERNAME": "readonly",
+        "SPRING_DATASOURCE_PASSWORD": "your-password"
+      }
+    }
+  }
+}

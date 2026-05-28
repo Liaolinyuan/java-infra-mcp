@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: mcp-server-nacos
+  ai:
+    mcp:
+      server:
+        stdio: true
+
+mcp:
+  nacos:
+    write-tools-enabled: false
+    sensitive-keywords:
+      - password
+      - secret
+      - token
+      - private-key
+      - access-key

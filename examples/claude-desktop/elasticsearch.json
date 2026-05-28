@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "java-infra-elasticsearch": {
+      "command": "java",
+      "args": [
+        "-jar",
+        "/path/to/mcp-server-elasticsearch-0.1.0-SNAPSHOT.jar",
+        "--spring.profiles.active=stdio"
+      ],
+      "env": {
+        "MCP_ENV": "dev",
+        "ELASTSEARCH_URIS": "http://localhost:9200"
+      }
+    }
+  }
+}

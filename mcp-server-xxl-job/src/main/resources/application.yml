@@ -1,0 +1,22 @@
+mcp:
+  env: dev
+  server:
+    name: xxl-job-mcp-server
+    readonly-mode: true
+  xxl-job:
+    write-tools-enabled: false
+    request-timeout-ms: 5000
+
+xxl-job:
+  admin:
+    url: http://localhost:8080/xxl-job-admin
+    username: admin
+    password: "123456"
+    login-timeout: 5000
+
+spring:
+  ai:
+    mcp:
+      server:
+        name: xxl-job-mcp-server
+        version: 0.1.0

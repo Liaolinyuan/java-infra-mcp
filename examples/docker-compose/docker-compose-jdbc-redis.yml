@@ -1,0 +1,61 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: testdb
+      MYSQL_USER: readonly
+      MYSQL_PASSWORD: readonly123
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  jdbc-mcp-server:
+    build:
+      context: ../../mcp-server-jdbc
+      dockerfile: Dockerfile
+    ports:
+      - "8081:8080"
+    environment:
+      MCP_ENV: dev
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/testdb
+      SPRING_DATASOURCE_USERNAME: readonly
+      SPRING_DATASOURCE_PASSWORD: readonly123
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  redis-mcp-server:
+    build:
+      context: ../../mcp-server-redis
+      dockerfile: Dockerfile
+    ports:
+      - "8082:8080"
+    environment:
+      MCP_ENV: dev
+      SPRING_DATA_REDIS_HOST: redis
+      SPRING_DATA_REDIS_PORT: 6379
+    depends_on:
+      redis:
+        condition: service_healthy
+
+volumes:
+  mysql-data:

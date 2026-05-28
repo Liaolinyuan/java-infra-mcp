@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "java-infra-xxljob": {
+      "command": "java",
+      "args": [
+        "-jar",
+        "/path/to/mcp-server-xxl-job-0.1.0-SNAPSHOT.jar",
+        "--spring.profiles.active=stdio"
+      ],
+      "env": {
+        "MCP_ENV": "dev",
+        "XXL_JOB_ADMIN_URL": "http://localhost:8080/xxl-job-admin",
+        "XXL_JOB_USERNAME": "admin",
+        "XXL_JOB_PASSWORD": "123456"
+      }
+    }
+  }
+}

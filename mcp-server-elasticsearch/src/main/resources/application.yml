@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: mcp-server-elasticsearch
+  ai:
+    mcp:
+      server:
+        stdio: true
+
+mcp:
+  elasticsearch:
+    max-result-size: 100
+    allow-raw-dsl: false

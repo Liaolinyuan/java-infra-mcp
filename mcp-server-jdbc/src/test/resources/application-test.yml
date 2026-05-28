@@ -1,0 +1,13 @@
+mcp:
+  env: test
+  server:
+    readonly-mode: true
+  jdbc:
+    allow-free-sql: true
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver

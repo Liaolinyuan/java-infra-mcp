@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: mcp-server-kafka
+  ai:
+    mcp:
+      server:
+        stdio: true
+
+mcp:
+  kafka:
+    admin-timeout-seconds: 10
+    peek-enabled: false
+    max-peek-count: 20

@@ -1,0 +1,25 @@
+mcp:
+  env: dev
+  server:
+    name: jdbc-mcp-server
+    readonly-mode: true
+    max-result-size: 100
+  jdbc:
+    allow-free-sql: false
+    allowed-schemas: []
+    blocked-tables:
+      - user_password
+      - payment_secret
+    query-timeout-seconds: 10
+    max-rows: 100
+    sample-rows: 20
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  h2:
+    console:
+      enabled: false

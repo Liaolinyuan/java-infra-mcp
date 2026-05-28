@@ -1,0 +1,19 @@
+mcp:
+  env: dev
+  server:
+    name: redis-mcp-server
+    readonly-mode: true
+    max-result-size: 50
+  redis:
+    scan-batch-size: 100
+    max-key-count: 50
+    max-value-length: 10000
+    analyze-memory-scan-limit: 10000
+    write-tools-enabled: false
+
+spring:
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 5000ms

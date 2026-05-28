@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "java-infra-nacos": {
+      "command": "java",
+      "args": [
+        "-jar",
+        "/path/to/mcp-server-nacos-0.1.0-SNAPSHOT.jar",
+        "--spring.profiles.active=stdio"
+      ],
+      "env": {
+        "MCP_ENV": "dev",
+        "NACOS_SERVER_ADDR": "localhost:8848",
+        "NACOS_USERNAME": "nacos",
+        "NACOS_PASSWORD": "nacos"
+      }
+    }
+  }
+}
